@@ -52,7 +52,7 @@ class CapybaraVPNClient:
             timeout=ClientTimeout(total=25),
             headers={
                 "Accept": "application/json, text/plain, */*",
-                "User-Agent": "HomeAssistant-CapybaraVPN/0.1.7",
+                "User-Agent": "HomeAssistant-CapybaraVPN/0.1.12",
             },
         )
 
@@ -72,11 +72,17 @@ class CapybaraVPNClient:
                     f"{self.base_url}/api/auth/login",
                     json={"email": self.email, "password": self.password},
                     headers={"Content-Type": "application/json"},
+                    allow_redirects=False,
                 ) as response:
                     body = await response.text()
 
                     if response.status in (401, 403):
                         raise CapybaraVPNAuthError("Invalid email or password")
+
+                    if 300 <= response.status < 400:
+                        raise CapybaraVPNConnectionError(
+                            "Login URL redirects. Set the current HTTPS URL in CapybaraVPN options."
+                        )
 
                     if response.status >= 400:
                         raise CapybaraVPNConnectionError(

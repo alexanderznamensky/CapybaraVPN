@@ -4,51 +4,62 @@
     "step": {
       "user": {
         "title": "CapybaraVPN",
-        "description": "Введите логин и пароль от личного кабинета CapybaraVPN.",
+        "description": "Введите URL, логин и пароль от личного кабинета CapybaraVPN.",
         "data": {
           "email": "Email",
           "password": "Пароль",
-          "scan_interval_minutes": "Период опроса, мин."
+          "scan_interval_minutes": "Период опроса, мин.",
+          "base_url": "URL личного кабинета"
         },
         "data_description": {
-          "scan_interval_minutes": "От 5 до 1440 минут. По умолчанию — 60 минут."
+          "scan_interval_minutes": "От 5 до 1440 минут. По умолчанию — 60 минут.",
+          "base_url": "HTTPS-адрес без /api и /dashboard, например https://capybara.direct. Указывайте только доверенный адрес сервиса."
         }
       },
       "reconfigure": {
         "title": "Переконфигурация CapybaraVPN",
-        "description": "Измените учётные данные и/или период опроса.",
+        "description": "Измените адрес, учётные данные и/или период опроса.",
         "data": {
           "email": "Email",
           "password": "Пароль",
-          "scan_interval_minutes": "Период опроса, мин."
+          "scan_interval_minutes": "Период опроса, мин.",
+          "base_url": "URL личного кабинета"
         },
         "data_description": {
-          "scan_interval_minutes": "От 5 до 1440 минут."
+          "scan_interval_minutes": "От 5 до 1440 минут.",
+          "base_url": "HTTPS-адрес без /api и /dashboard, например https://capybara.direct. Указывайте только доверенный адрес сервиса."
         }
       }
     },
     "error": {
       "cannot_connect": "Не удалось подключиться к CapybaraVPN",
       "invalid_auth": "Неверный email или пароль",
-      "unknown": "Неизвестная ошибка"
+      "unknown": "Неизвестная ошибка",
+      "invalid_url": "Укажите корректный HTTPS-адрес без пути, параметров и учётных данных."
     },
     "abort": {
       "already_configured": "Этот аккаунт уже настроен",
-      "wrong_account": "Нельзя изменить эту запись на другой аккаунт CapybaraVPN"
+      "wrong_account": "Нельзя изменить эту запись на другой аккаунт CapybaraVPN",
+      "reconfigure_successful": "Настройки CapybaraVPN обновлены"
     }
   },
   "options": {
     "step": {
       "init": {
         "title": "Параметры CapybaraVPN",
-        "description": "Измените период автоматического опроса API. Интеграция будет перезагружена автоматически.",
+        "description": "Измените URL личного кабинета и период автоматического опроса API. Интеграция будет перезагружена автоматически.",
         "data": {
-          "scan_interval_minutes": "Период опроса, мин."
+          "scan_interval_minutes": "Период опроса, мин.",
+          "base_url": "URL личного кабинета"
         },
         "data_description": {
-          "scan_interval_minutes": "От 5 до 1440 минут. По умолчанию — 60 минут."
+          "scan_interval_minutes": "От 5 до 1440 минут. По умолчанию — 60 минут.",
+          "base_url": "HTTPS-адрес без /api и /dashboard, например https://capybara.direct. Указывайте только доверенный адрес сервиса."
         }
       }
+    },
+    "error": {
+      "invalid_url": "Укажите корректный HTTPS-адрес без пути, параметров и учётных данных."
     }
   }
 }

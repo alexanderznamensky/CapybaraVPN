@@ -7,7 +7,7 @@ from homeassistant.const import CONF_EMAIL, CONF_PASSWORD
 from homeassistant.core import HomeAssistant
 
 from .api import CapybaraVPNClient
-from .const import BASE_URL, DOMAIN, PLATFORMS
+from .const import DOMAIN, PLATFORMS, get_base_url
 from .coordinator import CapybaraVPNCoordinator
 
 
@@ -16,7 +16,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     client = CapybaraVPNClient(
         email=entry.data[CONF_EMAIL],
         password=entry.data[CONF_PASSWORD],
-        base_url=BASE_URL,
+        base_url=get_base_url(entry),
     )
     coordinator = CapybaraVPNCoordinator(hass, client, entry)
 

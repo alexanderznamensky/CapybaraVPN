@@ -283,7 +283,7 @@ class CapybaraAccountSensor(CapybaraVPNEntity, SensorEntity):
             identifiers={(DOMAIN, f"account_{self._identity_id}")},
             name="CapybaraVPN Account",
             manufacturer="CapybaraVPN",
-            configuration_url="https://capybara.black/dashboard",
+            configuration_url=f"{self.coordinator.client.base_url}/dashboard",
         )
 
     @property

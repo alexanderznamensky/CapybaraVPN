@@ -51,5 +51,5 @@ class CapybaraVPNEntity(CoordinatorEntity):
             name=f"CapybaraVPN {short_id}",
             manufacturer="CapybaraVPN",
             model=tariff_name,
-            configuration_url="https://capybara.black/dashboard",
+            configuration_url=f"{self.coordinator.client.base_url}/dashboard",
         )
